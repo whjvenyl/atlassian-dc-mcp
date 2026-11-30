@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from "node:fs";
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 
 export type ServiceRules = { spaces?: string[]; projects?: string[] };
 
@@ -40,7 +40,7 @@ export function loadPolicy(path: string): Policy {
     );
     return emptyPolicy();
   }
-  const parsed = (yaml.load(raw) ?? {}) as Partial<Policy>;
+  const parsed = (loadYaml(raw) ?? {}) as Partial<Policy>;
   const p = emptyPolicy();
   p.global.confluence = parsed.global?.confluence ?? {};
   p.global.jira = parsed.global?.jira ?? {};
